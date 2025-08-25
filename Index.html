@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Musab Bin Umayr School</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Google Fonts: Montserrat -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600&display=swap" rel="stylesheet">
+    <style>
+    :root {
+        --primary: #23d18b;
+        --primary-dark: #164a3f;
+        --bg: #1b2328;
+        --bg-light: #232b32;
+        --text: #e9f7ef;
+        --text-faded: #b3bbbe;
+        --white: #fff;
+        --accent: #d1fae5;
+        --shadow: 0 4px 24px 0 rgba(35, 209, 139, 0.07);
+        --font: 'Montserrat', 'Open Sans', Arial, sans-serif;
+    }
+    html, body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        scroll-behavior: smooth;
+    }
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1.3rem;
+    }
+    .navbar {
+        background: var(--bg-light);
+        position: sticky;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        box-shadow: var(--shadow);
+        transition: background 0.25s;
+    }
+    .nav-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 64px;
+    }
+    .logo {
+        font-size: 1.6rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: var(--primary);
+    }
+    nav {
+        position: relative;
+    }
+    .nav-links {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        gap: 1.5rem;
+        margin: 0;
+        padding: 0;
+    }
+    .nav-links li a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+    .nav-links li a:hover,
+    .nav-links li .cta-btn {
+        color: var(--primary);
+    }
+    .cta-btn {
+        background: var(--primary);
+        color: var(--bg);
+        padding: 0.5em 1.2em;
+        border-radius: 20px;
+        font-weight: 600;
+        box-shadow: 0 2px 8px 0 rgba(35, 209, 139, 0.13);
+        transition: background 0.2s, color 0.2s;
+    }
+    .cta-btn:hover {
+        background: var(--white);
+        color: var(--primary-dark);
+    }
+    .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        flex-direction: column;
+        cursor: pointer;
+        margin-left: 1rem;
+    }
+    .nav-toggle span {
+        width: 24px;
+        height: 3px;
+        background: var(--primary);
+        margin: 4px 0;
+        border-radius: 2px;
+        display: block;
+        transition: all 0.3s;
+    }
+    .hero {
+        background: linear-gradient(120deg, var(--bg-light) 60%, var(--primary-dark) 100%);
+        min-height: 62vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 4rem 0 2rem 0;
+    }
+    .hero-content h1 {
+        font-size: 2.6rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.7rem;
+        letter-spacing: 1px;
+    }
+    .hero-content p {
+        color: var(--text-faded);
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+    }
+    .hero-cta {
+        background: var(--primary);
+        color: var(--bg);
+        padding: 0.8em 2.2em;
+        border-radius: 30px;
+        font-weight: 600;
+        box-shadow: 0 2px 18px 0 rgba(35, 209, 139, 0.12);
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: background 0.2s, color 0.2s, transform 0.18s;
+        display: inline-block;
+        margin-top: 0.5rem;
+    }
+    .hero-cta:hover {
+        background: var(--white);
+        color: var(--primary-dark);
+        transform: translateY(-2px) scale(1.03);
+    }
+    .school-section, .about, .contact-section {
+        background: var(--bg-light);
+        margin: 2.5rem 0;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 2.5rem 0;
+        transition: background 0.3s;
+    }
+    .school-section h2, .about h2, .contact-section h2 {
+        color: var(--primary);
+        font-size: 2rem;
+        margin-bottom: 0.8rem;
+    }
+    .school-section p, .about p, .contact-section p {
+        color: var(--text-faded);
+        font-size: 1.1rem;
+        max-width: 700px;
+        margin: 0 auto 0.8rem auto;
+    }
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin: 1rem auto 0 auto;
+        max-width: 430px;
+    }
+    .contact-form input, .contact-form textarea {
+        border: none;
+        border-radius: 7px;
+        padding: 0.9rem 1rem;
+        background: #232e2f;
+        color: var(--text);
+        font-size: 1rem;
+        transition: box-shadow 0.2s;
+        box-shadow: 0 1px 4px 0 rgba(35,209,139,0.03);
+    }
+    .contact-form textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--primary);
+        background: #1b2527;
+    }
+    .contact-form button {
+        background: var(--primary);
+        color: var(--bg);
+        border: none;
+        border-radius: 30px;
+        padding: 0.7em 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 0.2rem;
+        transition: background 0.2s, color 0.2s, transform 0.17s;
+    }
+    .contact-form button:hover {
+        background: var(--white);
+        color: var(--primary-dark);
+        transform: scale(1.03);
+    }
+    .contact-details {
+        margin-top: 1.2rem;
+        color: var(--primary);
+        font-size: 1rem;
+        text-align: center;
+    }
+    .contact-details a {
+        color: var(--primary);
+        text-decoration: underline;
+    }
+    .footer {
+        background: #171d22;
+        color: var(--text-faded);
+        text-align: center;
+        padding: 1.5rem 0 1rem 0;
+        font-size: 0.98rem;
+        margin-top: 2.5rem;
+        letter-spacing: 0.5px;
+        border-radius: 12px 12px 0 0;
+    }
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s, transform 0.7s;
+    }
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    @media (max-width: 900px) {
+        .container {
+            padding: 0 0.7rem;
+        }
+        .hero-content h1 {
+            font-size: 2rem;
+        }
+    }
+    @media (max-width: 670px) {
+        .nav-links {
+            position: fixed;
+            background: var(--bg-light);
+            top: 64px;
+            right: 0;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 225px;
+            height: 100vh;
+            gap: 0;
+            padding: 2rem 1rem;
+            transform: translateX(100%);
+            transition: transform 0.35s;
+            box-shadow: -4px 0 16px 0 rgba(0,0,0,0.18);
+        }
+        .nav-links.open {
+            transform: translateX(0);
+        }
+        .nav-links li {
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+        .nav-links li:last-child {
+            margin-bottom: 0;
+        }
+        .nav-toggle {
+            display: flex;
+        }
+    }
+    </style>
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">Musab Bin Umayr</div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#islamiyya">Islamiyya</a></li>
+                    <li><a href="#tahfiz">Tahfiz</a></li>
+                    <li><a href="#higher-islamic">Higher Islamic</a></li>
+                    <li><a href="#mosque-majlis">Mosque Majlis</a></li>
+                    <li><a href="#primary-nursery">Primary & Nursery</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact" class="cta-btn">Contact</a></li>
+                </ul>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+    <section class="hero" id="hero">
+        <div class="container hero-content">
+            <h1>Welcome to Musab Bin Umayr School</h1>
+            <p>Empowering generations with Islamic, Academic, and Community Excellence</p>
+            <a href="#contact" class="hero-cta">Enquire Now</a>
+        </div>
+    </section>
+    <main>
+        <section id="islamiyya" class="school-section fade-in">
+            <div class="container">
+                <h2>Islamiyya</h2>
+                <p>
+                    Our Islamiyya section provides a comprehensive foundation in Islamic studies, focusing on Quran, Hadith, Fiqh, and moral education for all age groups.
+                </p>
+            </div>
+        </section>
+        <section id="tahfiz" class="school-section fade-in">
+            <div class="container">
+                <h2>Tahfiz</h2>
+                <p>
+                    The Tahfiz program is designed to nurture and guide students in memorization of the Holy Quran, with dedicated teachers and supportive resources.
+                </p>
+            </div>
+        </section>
+        <section id="higher-islamic" class="school-section fade-in">
+            <div class="container">
+                <h2>Higher Islamic</h2>
+                <p>
+                    Advanced Islamic education for older students, covering Tafsir, Aqeedah, Islamic history, and contemporary Islamic scholarship.
+                </p>
+            </div>
+        </section>
+        <section id="mosque-majlis" class="school-section fade-in">
+            <div class="container">
+                <h2>Mosque Majlis</h2>
+                <p>
+                    The Mosque Majlis serves as a hub for community worship, events, and learning—open to all for spiritual growth and community service.
+                </p>
+            </div>
+        </section>
+        <section id="primary-nursery" class="school-section fade-in">
+            <div class="container">
+                <h2>Primary & Nursery Section</h2>
+                <p>
+                    Early years and primary education in a nurturing Islamic environment, blending academic excellence with strong ethical values.
+                </p>
+            </div>
+        </section>
+        <section id="about" class="about fade-in">
+            <div class="container">
+                <h2>About Us</h2>
+                <p>
+                    Musab Bin Umayr School is committed to delivering quality Islamic and academic education, fostering holistic development, and building exemplary community members.
+                </p>
+            </div>
+        </section>
+        <section id="contact" class="contact-section fade-in">
+            <div class="container">
+                <h2>Contact Us</h2>
+                <form class="contact-form" autocomplete="off">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+                <p class="contact-details">
+                    Email: <a href="mailto:info@musabinumayr.edu">info@musabinumayr.edu</a><br>
+                    Address: 123 School Lane, City, Country
+                </p>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            &copy; <span id="year"></span> Musab Bin Umayr School. All rights reserved.
+        </div>
+    </footer>
+    <script>
+    // Sticky navbar background change on scroll
+    window.addEventListener('scroll', function () {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 20) {
+            navbar.style.background = "#232b32ee";
+            navbar.style.boxShadow = "0 2px 14px 0 rgba(35, 209, 139, 0.13)";
+        } else {
+            navbar.style.background = "";
+            navbar.style.boxShadow = "";
+        }
+    });
+
+    // Mobile menu toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (navToggle) {
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+    }
+
+    // Close mobile menu after clicking a link
+    if (navLinks) {
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+    }
+
+    // Fade-in sections on scroll
+    function revealOnScroll() {
+        document.querySelectorAll('.fade-in').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 50) {
+                el.classList.add('visible');
+            }
+        });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('DOMContentLoaded', () => {
+        revealOnScroll();
+        document.getElementById('year').textContent = new Date().getFullYear();
+    });
+
+    // Dummy form handler
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.querySelector('.contact-form');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for contacting Musab Bin Umayr School!');
+                form.reset();
+            });
+        }
+    });
+    </script>
+</body>
+</html>
